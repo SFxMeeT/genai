@@ -1,0 +1,21 @@
+{
+    "pair_id": "vaghasiya-pair1",
+    "domain": "computer science (recommender systems)",
+    "paper_a": {
+        "title": "Neural Collaborative Filtering",
+        "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+        "year": 2017,
+        "doi_or_url": "https://arxiv.org/abs/1708.05031"
+    },
+    "paper_b": {
+        "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+        "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+        "year": 2020,
+        "doi_or_url": "https://arxiv.org/abs/2005.09683"
+    },
+    "conflicting_claim": "Replacing the dot-product interaction function with an MLP-based learned similarity improves recommendation performance.",
+    "conflict_type": "replication_failure",
+    "evidence_a": "Section 4.4, Table 3: HR@10 generally increases with additional MLP layers on MovieLens and Pinterest.",
+    "evidence_b": "Section 3.3, Figure 2: Dot-product MF outperforms MLP-based learned similarity on the reported evaluation metrics across nearly all embedding dimensions. Section 3.5, The authors report no evidence that MLP-learned similarity is superior to dot product.",
+    "explanation": "Paper A reports that neural collaborative filtering improves recommendation performance over existing methods. Paper B revisits its experiments and finds that a properly configured matrix factorization model using dot-product similarity performs better than MLP-based learned similarities. Therefore, the papers reach different conclusions about whether learning the user-item interaction function with an MLP provides an empirical advantage over dot-product matrix factorization."
+}

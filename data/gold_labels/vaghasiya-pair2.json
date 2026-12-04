@@ -1,0 +1,21 @@
+{
+    "pair_id": "vaghasiya-pair2",
+    "domain": "Computer Science (Natural Language Processing)",
+    "paper_a": {
+        "title": "Attention is not Explanation",
+        "authors": "Sarthak Jain and Byron C. Wallace",
+        "year": 2019,
+        "doi_or_url": "https://arxiv.org/abs/1902.10186"
+    },
+    "paper_b": {
+        "title": "Attention is not not Explanation",
+        "authors": "Sarah Wiegreffe and Yuval Pinter",
+        "year": 2019,
+        "doi_or_url": "https://arxiv.org/abs/1908.04626"
+    },
+    "conflicting_claim": "Whether the existence of alternative attention distributions that preserve a model's predictions is sufficient to conclude that learned attention weights cannot serve as faithful explanations of the model's predictions.",
+    "conflict_type": "methodological_disagreement",
+    "evidence_a": "Jain and Wallace (May, 2019), Sections 3–5: They examine the relationship between attention weights and other feature-importance measures, and construct alternative attention distributions that can substantially differ from the original distributions while producing similar prediction scores. They interpret these findings as evidence that attention weights may not provide reliable, faithful explanations of model predictions.",
+    "evidence_b": "Wiegreffe and Pinter (Sep, 2019), Sections 2.1, 3.2–3.4, 4, and 5–6: They argue that changing attention distributions independently of the rest of a trained model may break the relationship between attention and other model components. They introduce uniform-attention baselines, random-seed variance analysis, a diagnostic MLP, and a model-consistent adversarial training procedure. In Table 3 (Section 3.4), the original LSTM attention weights generally provide stronger guidance to the diagnostic MLP than adversarial weights, although the results vary by dataset. In Section 6, they also acknowledge that adversarial distributions can be found for some classification tasks.",
+    "explanation": "The papers disagree mainly about what can be inferred from alternative attention distributions. Jain and Wallace show that substantially different attention distributions can preserve prediction scores, raising doubts about whether attention weights faithfully explain model decisions. Wiegreffe and Pinter argue that this test alone is insufficient because attention is a learned component of a model and should be evaluated in relation to the other components. Their diagnostic experiments provide evidence that original attention weights can contain useful information, while their adversarial experiments also confirm that alternative distributions can exist in some settings. Therefore, the second paper qualifies and challenges the interpretation of the first paper's findings rather than fully disproving them. The disagreement also depends on whether explanation is defined in terms of faithfulness or plausibility."
+}

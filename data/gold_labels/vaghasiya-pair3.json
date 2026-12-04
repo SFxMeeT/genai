@@ -1,0 +1,21 @@
+{
+  "pair_id": "vaghasiya-pair3",
+  "domain": "computer science (software engineering)",
+  "paper_a": {
+    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+    "authors": "Sida Peng, Eirini Kalliamvakou, Peter Cihon, Mert Demirer",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.06590"
+  },
+  "paper_b": {
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "authors": "Joel Becker, Nate Rush, Beth Barnes, David Rein",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2507.09089"
+  },
+  "conflicting_claim": "Generative AI coding assistants substantially reduce software developer task completion time.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Study Design and Results (pp. 3-5): In a controlled trial with 95 freelancers recruited on Upwork implementing a standalone JavaScript HTTP server against 12 tests, the Copilot-assisted group averaged 71.17 minutes vs. 160.89 minutes for control—a 55.8% speedup.",
+  "evidence_b": "Section 3 (Figure 1), Section 1.1, Table 1, Section 4.1, and Appendix B Table 3: In a randomized trial of 16 experienced open-source maintainers completing 246 real issues on mature repositories using early-2025 AI tools, allowing AI increased completion time by 19%. Section 1.1 and Table 3 directly contrast this setting with Paper A's synthetic greenfield task, and Section 4.1 notes the results are compatible with speedups on small projects.",
+  "explanation": "Although the two studies report opposite directions (-55.8% completion time vs. +19% completion time), the conflict stems from dramatically different experimental scopes and conditions. Paper A measured freelancers writing a small, self-contained HTTP server from scratch, whereas Paper B measured veteran maintainers working on complex, million-line repositories with strict quality bars and implicit context, where reviewing and fixing unreliable AI output outweighed generation speed."
+}
