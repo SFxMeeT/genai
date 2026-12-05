@@ -1,0 +1,74 @@
+[
+  {
+    "pair_id": "vaghasiya-pair1",
+    "strategy": "zero_shot",
+    "model": "gemma4:12b",
+    "gold_conflict_type": "replication_failure",
+    "conflict_type_match": false,
+    "predicted": {
+      "conflicting_claim": "The superiority of using a Multi-Layer Perceptron (MLP) over a dot product for modeling user-item interactions in collaborative filtering.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A claims that replacing the inner product with a neural architecture (MLP) provides significant improvements over state-of-the-art methods. In contrast, Paper B demonstrates that a simple dot product can substantially outperform the proposed learned similarities with proper hyperparameter selection."
+    }
+  },
+  {
+    "pair_id": "vaghasiya-pair1",
+    "strategy": "structured_few_shot",
+    "model": "gemma4:12b",
+    "gold_conflict_type": "replication_failure",
+    "conflict_type_match": true,
+    "predicted": {
+      "conflicting_claim": "Neural Collaborative Filtering (NCF) using a Multi-Layer Perceptron (MLP) outperforms traditional Matrix Factorization (dot product) for collaborative filtering.",
+      "conflict_type": "replication_failure",
+      "explanation": "Paper A claims that replacing the inner product with a neural architecture (NCF) provides significant improvements over state-of-the-art methods. However, Paper B specifically revisits the NCF experiments and finds that a simple dot product substantially outperforms the learned similarities of the MLP when proper hyperparameters are used."
+    }
+  },
+  {
+    "pair_id": "vaghasiya-pair2",
+    "strategy": "zero_shot",
+    "model": "gemma4:12b",
+    "gold_conflict_type": "methodological_disagreement",
+    "conflict_type_match": false,
+    "predicted": {
+      "conflicting_claim": "Whether attention weights in neural models provide meaningful explanations for model predictions.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A argues that attention weights are often uncorrelated with feature importance and do not provide meaningful explanations. Paper B challenges this claim, asserting that attention can be used for explainability when evaluated through specific diagnostic frameworks and alternative tests."
+    }
+  },
+  {
+    "pair_id": "vaghasiya-pair2",
+    "strategy": "structured_few_shot",
+    "model": "gemma4:12b",
+    "gold_conflict_type": "methodological_disagreement",
+    "conflict_type_match": true,
+    "predicted": {
+      "conflicting_claim": "Attention weights in neural NLP models provide meaningful explanations for model predictions.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A argues that attention weights are often uncorrelated with feature importance and can yield different distributions for the same prediction. Paper B disputes this by arguing that the original study's claims depend on a specific definition of explanation and that attention can be useful when evaluated through different diagnostic frameworks and protocols."
+    }
+  },
+  {
+    "pair_id": "vaghasiya-pair3",
+    "strategy": "zero_shot",
+    "model": "gemma4:12b",
+    "gold_conflict_type": "definition_scope_mismatch",
+    "conflict_type_match": false,
+    "predicted": {
+      "conflicting_claim": "The impact of AI tools on software developer productivity, specifically regarding completion time.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A reports that developers using an AI pair programmer completed tasks 55.8% faster than the control group. In contrast, Paper B finds that allowing AI tools actually increased completion time by 19%, resulting in a slowdown for experienced developers."
+    }
+  },
+  {
+    "pair_id": "vaghasiya-pair3",
+    "strategy": "structured_few_shot",
+    "model": "gemma4:12b",
+    "gold_conflict_type": "definition_scope_mismatch",
+    "conflict_type_match": false,
+    "predicted": {
+      "conflicting_claim": "AI pair programming tools significantly increase developer productivity and reduce task completion time.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A reports a 55.8% speed increase using a controlled experiment with a specific task (implementing an HTTP server), while Paper B finds a 19% slowdown in a randomized controlled trial involving experienced developers on mature open-source projects. The discrepancy arises from different experimental settings, including the level of developer experience, the complexity of the tasks, and the specific AI tools utilized."
+    }
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "AI pair programming tools significantly increase developer productivity and reduce task completion time.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A reports a 55.8% speed increase using a controlled experiment with a specific task (implementing an HTTP server), while Paper B finds a 19% slowdown in a randomized controlled trial involving experienced developers on mature open-source projects. The discrepancy arises from different experimental settings, including the level of developer experience, the complexity of the tasks, and the specific AI tools utilized."
+}

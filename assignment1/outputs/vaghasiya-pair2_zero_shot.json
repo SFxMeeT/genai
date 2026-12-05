@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether attention weights in neural models provide meaningful explanations for model predictions.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A argues that attention weights are often uncorrelated with feature importance and do not provide meaningful explanations. Paper B challenges this claim, asserting that attention can be used for explainability when evaluated through specific diagnostic frameworks and alternative tests."
+}

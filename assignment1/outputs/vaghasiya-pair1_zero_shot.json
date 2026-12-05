@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The superiority of using a Multi-Layer Perceptron (MLP) over a dot product for modeling user-item interactions in collaborative filtering.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A claims that replacing the inner product with a neural architecture (MLP) provides significant improvements over state-of-the-art methods. In contrast, Paper B demonstrates that a simple dot product can substantially outperform the proposed learned similarities with proper hyperparameter selection."
+}

@@ -1,0 +1,177 @@
+Model: gemma4:12b | Base URL: http://localhost:11434/v1 | temperature=0.0 | seed=42 | reasoning_effort=none
+=================================================================================================================
+
+>>> vaghasiya-pair1 | strategy: zero_shot
+GOLD LABEL                                              | MODEL OUTPUT
+-----------------------------------------------------------------------------------------------------------------
+[conflict_type]
+replication_failure                                     | contradictory_results
+
+[conflicting_claim]
+Replacing the dot-product interaction function with an  | The superiority of using a Multi-Layer Perceptron (MLP)
+MLP-based learned similarity improves recommendation    | over a dot product for modeling user-item interactions
+performance.                                            | in collaborative filtering.
+
+[explanation]
+Paper A reports that neural collaborative filtering     | Paper A claims that replacing the inner product with a
+improves recommendation performance over existing       | neural architecture (MLP) provides significant
+methods. Paper B revisits its experiments and finds     | improvements over state-of-the-art methods. In
+that a properly configured matrix factorization model   | contrast, Paper B demonstrates that a simple dot
+using dot-product similarity performs better than MLP-  | product can substantially outperform the proposed
+based learned similarities. Therefore, the papers reach | learned similarities with proper hyperparameter
+different conclusions about whether learning the user-  | selection.
+item interaction function with an MLP provides an       | 
+empirical advantage over dot-product matrix             | 
+factorization.                                          | 
+
+Saved: assignment1/outputs/vaghasiya-pair1_zero_shot.json | Conflict type match: NO
+-----------------------------------------------------------------------------------------------------------------
+
+>>> vaghasiya-pair1 | strategy: structured_few_shot
+GOLD LABEL                                              | MODEL OUTPUT
+-----------------------------------------------------------------------------------------------------------------
+[conflict_type]
+replication_failure                                     | replication_failure
+
+[conflicting_claim]
+Replacing the dot-product interaction function with an  | Neural Collaborative Filtering (NCF) using a Multi-
+MLP-based learned similarity improves recommendation    | Layer Perceptron (MLP) outperforms traditional Matrix
+performance.                                            | Factorization (dot product) for collaborative
+                                                        | filtering.
+
+[explanation]
+Paper A reports that neural collaborative filtering     | Paper A claims that replacing the inner product with a
+improves recommendation performance over existing       | neural architecture (NCF) provides significant
+methods. Paper B revisits its experiments and finds     | improvements over state-of-the-art methods. However,
+that a properly configured matrix factorization model   | Paper B specifically revisits the NCF experiments and
+using dot-product similarity performs better than MLP-  | finds that a simple dot product substantially
+based learned similarities. Therefore, the papers reach | outperforms the learned similarities of the MLP when
+different conclusions about whether learning the user-  | proper hyperparameters are used.
+item interaction function with an MLP provides an       | 
+empirical advantage over dot-product matrix             | 
+factorization.                                          | 
+
+Saved: assignment1/outputs/vaghasiya-pair1_structured_few_shot.json | Conflict type match: YES
+-----------------------------------------------------------------------------------------------------------------
+
+>>> vaghasiya-pair2 | strategy: zero_shot
+GOLD LABEL                                              | MODEL OUTPUT
+-----------------------------------------------------------------------------------------------------------------
+[conflict_type]
+methodological_disagreement                             | contradictory_results
+
+[conflicting_claim]
+Whether the existence of alternative attention          | Whether attention weights in neural models provide
+distributions that preserve a model's predictions is    | meaningful explanations for model predictions.
+sufficient to conclude that learned attention weights   | 
+cannot serve as faithful explanations of the model's    | 
+predictions.                                            | 
+
+[explanation]
+The papers disagree mainly about what can be inferred   | Paper A argues that attention weights are often
+from alternative attention distributions. Jain and      | uncorrelated with feature importance and do not provide
+Wallace show that substantially different attention     | meaningful explanations. Paper B challenges this claim,
+distributions can preserve prediction scores, raising   | asserting that attention can be used for explainability
+doubts about whether attention weights faithfully       | when evaluated through specific diagnostic frameworks
+explain model decisions. Wiegreffe and Pinter argue     | and alternative tests.
+that this test alone is insufficient because attention  | 
+is a learned component of a model and should be         | 
+evaluated in relation to the other components. Their    | 
+diagnostic experiments provide evidence that original   | 
+attention weights can contain useful information, while | 
+their adversarial experiments also confirm that         | 
+alternative distributions can exist in some settings.   | 
+Therefore, the second paper qualifies and challenges    | 
+the interpretation of the first paper's findings rather | 
+than fully disproving them. The disagreement also       | 
+depends on whether explanation is defined in terms of   | 
+faithfulness or plausibility.                           | 
+
+Saved: assignment1/outputs/vaghasiya-pair2_zero_shot.json | Conflict type match: NO
+-----------------------------------------------------------------------------------------------------------------
+
+>>> vaghasiya-pair2 | strategy: structured_few_shot
+GOLD LABEL                                              | MODEL OUTPUT
+-----------------------------------------------------------------------------------------------------------------
+[conflict_type]
+methodological_disagreement                             | methodological_disagreement
+
+[conflicting_claim]
+Whether the existence of alternative attention          | Attention weights in neural NLP models provide
+distributions that preserve a model's predictions is    | meaningful explanations for model predictions.
+sufficient to conclude that learned attention weights   | 
+cannot serve as faithful explanations of the model's    | 
+predictions.                                            | 
+
+[explanation]
+The papers disagree mainly about what can be inferred   | Paper A argues that attention weights are often
+from alternative attention distributions. Jain and      | uncorrelated with feature importance and can yield
+Wallace show that substantially different attention     | different distributions for the same prediction. Paper
+distributions can preserve prediction scores, raising   | B disputes this by arguing that the original study's
+doubts about whether attention weights faithfully       | claims depend on a specific definition of explanation
+explain model decisions. Wiegreffe and Pinter argue     | and that attention can be useful when evaluated through
+that this test alone is insufficient because attention  | different diagnostic frameworks and protocols.
+is a learned component of a model and should be         | 
+evaluated in relation to the other components. Their    | 
+diagnostic experiments provide evidence that original   | 
+attention weights can contain useful information, while | 
+their adversarial experiments also confirm that         | 
+alternative distributions can exist in some settings.   | 
+Therefore, the second paper qualifies and challenges    | 
+the interpretation of the first paper's findings rather | 
+than fully disproving them. The disagreement also       | 
+depends on whether explanation is defined in terms of   | 
+faithfulness or plausibility.                           | 
+
+Saved: assignment1/outputs/vaghasiya-pair2_structured_few_shot.json | Conflict type match: YES
+-----------------------------------------------------------------------------------------------------------------
+
+>>> vaghasiya-pair3 | strategy: zero_shot
+GOLD LABEL                                              | MODEL OUTPUT
+-----------------------------------------------------------------------------------------------------------------
+[conflict_type]
+definition_scope_mismatch                               | contradictory_results
+
+[conflicting_claim]
+Generative AI coding assistants substantially reduce    | The impact of AI tools on software developer
+software developer task completion time.                | productivity, specifically regarding completion time.
+
+[explanation]
+Although the two studies report opposite directions     | Paper A reports that developers using an AI pair
+(-55.8% completion time vs. +19% completion time), the  | programmer completed tasks 55.8% faster than the
+conflict stems from dramatically different experimental | control group. In contrast, Paper B finds that allowing
+scopes and conditions. Paper A measured freelancers     | AI tools actually increased completion time by 19%,
+writing a small, self-contained HTTP server from        | resulting in a slowdown for experienced developers.
+scratch, whereas Paper B measured veteran maintainers   | 
+working on complex, million-line repositories with      | 
+strict quality bars and implicit context, where         | 
+reviewing and fixing unreliable AI output outweighed    | 
+generation speed.                                       | 
+
+Saved: assignment1/outputs/vaghasiya-pair3_zero_shot.json | Conflict type match: NO
+-----------------------------------------------------------------------------------------------------------------
+
+>>> vaghasiya-pair3 | strategy: structured_few_shot
+GOLD LABEL                                              | MODEL OUTPUT
+-----------------------------------------------------------------------------------------------------------------
+[conflict_type]
+definition_scope_mismatch                               | methodological_disagreement
+
+[conflicting_claim]
+Generative AI coding assistants substantially reduce    | AI pair programming tools significantly increase
+software developer task completion time.                | developer productivity and reduce task completion time.
+
+[explanation]
+Although the two studies report opposite directions     | Paper A reports a 55.8% speed increase using a
+(-55.8% completion time vs. +19% completion time), the  | controlled experiment with a specific task
+conflict stems from dramatically different experimental | (implementing an HTTP server), while Paper B finds a
+scopes and conditions. Paper A measured freelancers     | 19% slowdown in a randomized controlled trial involving
+writing a small, self-contained HTTP server from        | experienced developers on mature open-source projects.
+scratch, whereas Paper B measured veteran maintainers   | The discrepancy arises from different experimental
+working on complex, million-line repositories with      | settings, including the level of developer experience,
+strict quality bars and implicit context, where         | the complexity of the tasks, and the specific AI tools
+reviewing and fixing unreliable AI output outweighed    | utilized.
+generation speed.                                       | 
+
+Saved: assignment1/outputs/vaghasiya-pair3_structured_few_shot.json | Conflict type match: NO
+-----------------------------------------------------------------------------------------------------------------

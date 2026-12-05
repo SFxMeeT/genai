@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The impact of AI tools on software developer productivity, specifically regarding completion time.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that developers using an AI pair programmer completed tasks 55.8% faster than the control group. In contrast, Paper B finds that allowing AI tools actually increased completion time by 19%, resulting in a slowdown for experienced developers."
+}
